@@ -6,6 +6,10 @@ import About from "./pages/About";
 import Shop from "./pages/Shop";
 import Contact from "./pages/Contact";
 import MainOutlet from "./MainOutlet";
+import Blogdetails from "./pages/Blogdetails";
+import Home2 from "./pages/Home2";
+import Home3 from "./pages/Home3";
+import ProductDetails from "./pages/ProductDetails";
 
  const router = createBrowserRouter([
     {
@@ -16,7 +20,12 @@ import MainOutlet from "./MainOutlet";
             { path:"Categories", element:<Categories/> },
             {  path:"About",  element:<About/>},
                { path:"Shop", element:<Shop/>},
-          {  path:"Contact",element:<Contact/> }
+          {  path:"Contact",element:<Contact/> },
+          {path:":title" , element:<Blogdetails/>},
+           {path:"Home2" , element:<Home2/>},
+            {path:"Home3" , element:<Home3/>},
+             {path:"product/:product" , element:<ProductDetails/>}
+
         ]
     }
    

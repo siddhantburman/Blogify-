@@ -1,7 +1,8 @@
 import { ArrowRight, Globe } from "lucide-react";
-import React from "react";
+import React, { useState } from "react";
 import Subscribe from "../Components/Subscribe";
 import { FaInstagram } from "react-icons/fa6";
+import { redirect, useNavigate, useOutletContext, useParams } from "react-router-dom";
 
 
 
@@ -68,19 +69,31 @@ const Homepage = () => {
         "https://cdn.prod.website-files.com/67b8bc4997c0fc01bf688eff/67bdf7c3265b28959469ce52_Frame%201321316773.webp",
     },
   ];
+  let redirect = useNavigate()
+  const{setDesc} = useOutletContext()
+  const{title} = useParams()
+  
   return (
 
     <section className="flex flex-col items-center justify-center gap-1  min-h-screen w-full bg-white px-40 py-16 lg:px-28">
       
+
+
+
+
       <div className="flex justify-center">
         <h1 className="max-w-[500px] text-[6em] text-center font-[one] font-bold leading-[1] tracking-tight text-black md:text-7xl">
           Explore world <br /> latest news
         </h1>
       </div>
-      <div className="mt-20 px-10 flex gap-8">
+      <div className="mt-20 px-10 flex gap-5">
 
-      
-        <div className="w-[32%]">
+
+        <div onClick={()=>{
+          const title = "Top 10 Rendering Software for Stunning Visuals" 
+            setDesc(title)
+           redirect(`/${title}`)
+          }}  className="w-[30%]">
           <div className="relative overflow-hidden rounded-3xl">
             <img
               src="https://cdn.prod.website-files.com/67b8bc4997c0fc01bf688eff/67b8bcfdb61db3ecb87199dd_Frame%201321316746.webp"
@@ -114,9 +127,13 @@ const Homepage = () => {
           </div>
         </div>
 
-        
-        <div className="w-[50%]">
-          <div className="relative overflow-hidden rounded-3xl">
+
+        <div onClick={()=>{
+          const title = " Why you should outsource design: overcoming limitations tomaximize business success"
+            setDesc(title)
+           redirect(`/${title}`)
+          }} className="w-[50%]">
+          <div  className="relative overflow-hidden rounded-3xl">
             <img
               src="https://cdn.prod.website-files.com/67b8bc4997c0fc01bf688eff/67b8d1c2038fbed798adc5f4_Frame%201321316744-1-p-800.webp"
               alt="news"
@@ -150,8 +167,12 @@ const Homepage = () => {
           </div>
         </div>
 
-     
-        <div className="w-[28%]">
+
+        <div onClick={()=>{
+          const title = "Budget Travel: Exploring the World Affordably"
+            setDesc(title)
+           redirect(`/${title}`)
+          }}  className="w-[30%]">
           <div className="relative overflow-hidden rounded-3xl">
             <img
               src="https://cdn.prod.website-files.com/67b8bc4997c0fc01bf688eff/67b8bf35f5896f536c9adb13_Frame%201321316746-1.webp"
@@ -192,7 +213,7 @@ const Homepage = () => {
         Blog categories
       </h1>
 
-    
+
       <div className="mt-12 grid grid-cols-6 gap-6">
         {categories.map((item, index) => (
           <div
@@ -200,17 +221,17 @@ const Homepage = () => {
             className="group relative  flex h-[190px] w-[180px] cursor-pointer items-center justify-center overflow-hidden rounded-xl border border-gray-200 bg-[#f3f0f0c3]"
           >
 
-          
+
             <img
               src={item.image}
               alt={item.title}
               className="absolute  h-full w-full object-cover scale-120 opacity-0 transition-all duration-500 group-hover:opacity-100 group-hover:scale-100"
             />
 
-          
+
             <div className="absolute inset-0 bg-black/30 opacity-0 transition duration-500 group-hover:opacity-100"></div>
 
-           
+
             <h2 className="relative z-10 text-[15px] font-medium text-black transition duration-500 group-hover:text-white">
               {item.title}
             </h2>
@@ -222,13 +243,17 @@ const Homepage = () => {
 
       <div className="mt-30 flex items-center justify-between w-full px-10">
         <h1 className="text-[5em]  text-center font-[one] font-bold leading-[1] tracking-tight text-black md:text-6xl">Fresh off the press</h1>
-        <button className="flex items-center gap-2 rounded-[9px] border border-gray-300 bg-white px-3 py-2 text-md font-medium hover:bg-black hover:text-white duration-300" >View All <ArrowRight size={15} /></button>
+        <button onClick={()=> redirect("/Articles")} className="flex items-center gap-2 rounded-[9px] border border-gray-300 bg-white px-3 py-2 text-md font-medium hover:bg-black hover:text-white duration-300" >View All <ArrowRight size={15} /></button>
       </div>
-      <div className="mt-10 px-10 flex gap-8">
+      <div className="mt-10 px-10 flex gap-5">
 
 
-     
-        <div className="w-[50%]">
+
+        <div onClick={()=>{
+          const title = " Why you should outsource design: overcoming limitations tomaximize business success"
+            setDesc(title)
+           redirect(`/${title}`)
+          }} className="w-[50%]">
           <div className="relative overflow-hidden rounded-3xl">
             <img
               src="https://cdn.prod.website-files.com/67b8bc4997c0fc01bf688eff/67bd733182cb179aa260c21a_Frame%201321316744-4-p-800.webp"
@@ -259,8 +284,12 @@ const Homepage = () => {
             </button>
           </div>
         </div>
-        
-        <div className="w-[32%]">
+
+        <div onClick={()=>{
+            const title = " Top 10 Rendering Software for Stunning Visuals"
+            setDesc(title)
+           redirect(`/${title}`)
+          }} className="w-[30%]">
           <div className="relative overflow-hidden rounded-3xl">
             <img
               src="https://cdn.prod.website-files.com/67b8bc4997c0fc01bf688eff/67bd7348e845026c36b279ee_Frame%201321316746-10.webp"
@@ -275,7 +304,7 @@ const Homepage = () => {
 
           </div>
 
-          <div className="mt-5">
+          <div  className="mt-5">
             <p className="text-sm text-gray-500 font-medium">
               February 26, 2025 • 10 min read
             </p>
@@ -292,8 +321,12 @@ const Homepage = () => {
         </div>
 
 
-      
-        <div className="w-[28%]">
+
+        <div  onClick={()=>{
+            const title = " Budget Travel: Exploring the World Affordably"
+           setDesc(title)
+           redirect(`/${title}`)
+          }} className="w-[30%]">
           <div className="relative overflow-hidden rounded-3xl">
             <img
               src="https://cdn.prod.website-files.com/67b8bc4997c0fc01bf688eff/67bd73553191687ccf533cdc_Frame%201321316746-11.webp"
@@ -326,10 +359,14 @@ const Homepage = () => {
 
       </div>
 
-      <div className="mt-10 px-10 flex gap-8">
+      <div className="mt-10 px-10 flex gap-5">
 
-       
-        <div className="w-[32%]">
+
+        <div onClick={()=>{
+          const title = "  Yoga for Beginners: For Strength and Flexibility"
+            setDesc(title)
+           redirect(`/${title}`)
+          }} className="w-[30%]">
           <div className="relative overflow-hidden rounded-3xl">
             <img
               src="https://cdn.prod.website-files.com/67b8bc4997c0fc01bf688eff/67b8d1e04d4eafa84a049ece_Frame%201321316746-2.webp"
@@ -362,8 +399,12 @@ const Homepage = () => {
 
 
 
-        
-        <div className="w-[28%]">
+
+        <div onClick={()=>{
+          const title = "  Yoga for Beginners: For Strength and Flexibility"
+            setDesc(title)
+           redirect(`/${title}`)
+          }}  className="w-[30%]">
           <div className="relative overflow-hidden rounded-3xl">
             <img
               src="https://cdn.prod.website-files.com/67b8bc4997c0fc01bf688eff/67b8d1d5dc7222d18e32ac77_Frame%201321316746-1.webp"
@@ -393,8 +434,12 @@ const Homepage = () => {
             </button>
           </div>
         </div>
-       
-        <div className="w-[50%]">
+
+        <div onClick={()=>{
+          const title = "   User testing for improving product development: why and how to conduct it"
+            setDesc(title)
+           redirect(`/${title}`)
+          }}  className="w-[50%]">
           <div className="relative overflow-hidden rounded-3xl">
             <img
               src="https://cdn.prod.website-files.com/67b8bc4997c0fc01bf688eff/67b8d1c2038fbed798adc5f4_Frame%201321316744-1-p-800.webp"
@@ -433,13 +478,17 @@ const Homepage = () => {
 
       <div className="mt-30 flex items-center justify-between w-full px-10">
         <h1 className="text-[5em]  text-center font-[one] font-bold leading-[1] tracking-tight text-black md:text-6xl">Featured Articles</h1>
-        <button className="flex items-center gap-2 rounded-[9px] border border-gray-300 bg-white px-3 py-2 text-md font-medium hover:bg-black hover:text-white duration-300" >View All <ArrowRight size={15} /></button>
+        <button onClick={()=> redirect("/Articles")} className="flex items-center gap-2 rounded-[9px] border border-gray-300 bg-white px-3 py-2 text-md font-medium hover:bg-black hover:text-white duration-300" >View All <ArrowRight size={15} /></button>
       </div>
-      <div className="mt-10 px-10 flex gap-8">
+      <div className="mt-10 px-10 flex gap-5">
 
 
-        
-        <div className="w-[50%]">
+
+        <div  onClick={()=>{
+          const title = "   Why you should outsource design: overcoming limitations to maximize business success"
+            setDesc(title)
+           redirect(`/${title}`)
+          }}  className="w-[50%]">
           <div className="relative overflow-hidden rounded-3xl">
             <img
               src="https://cdn.prod.website-files.com/67b8bc4997c0fc01bf688eff/67bdf746017ec217941ae76a_Frame%201321316764.webp"
@@ -469,8 +518,12 @@ const Homepage = () => {
             </button>
           </div>
         </div>
-       
-        <div className="w-[32%]">
+
+        <div onClick={()=>{
+          const title = "   Top 10 Rendering Software for Stunning Visuals"
+            setDesc(title)
+           redirect(`/${title}`)
+          }}  className="w-[30%]">
           <div className="relative overflow-hidden rounded-3xl">
             <img
               src="https://cdn.prod.website-files.com/67b8bc4997c0fc01bf688eff/67b8d23d2ba680ce42ec9dfa_Frame%201321316746-3.webp"
@@ -502,8 +555,12 @@ const Homepage = () => {
         </div>
 
 
-        
-        <div className="w-[28%]">
+
+        <div  onClick={()=>{
+          const title = "   Budget Travel: Exploring the World Affordably"
+            setDesc(title)
+           redirect(`/${title}`)
+          }} className="w-[30%]">
           <div className="relative overflow-hidden rounded-3xl">
             <img
               src="https://cdn.prod.website-files.com/67b8bc4997c0fc01bf688eff/67b8d25b6f1f6a376cf94e1d_Frame%201321316746-8.webp"
@@ -536,10 +593,14 @@ const Homepage = () => {
 
       </div>
 
-      <div className="mt-10 px-10 flex gap-8">
+      <div className="mt-10 px-10 flex gap-5">
 
-        
-        <div className="w-[32%]">
+
+        <div  onClick={()=>{
+          const title = "     Yoga for Beginners: For Strength and Flexibility"
+            setDesc(title)
+           redirect(`/${title}`)
+          }}  className="w-[30%]">
           <div className="relative overflow-hidden rounded-3xl">
             <img
               src="https://cdn.prod.website-files.com/67b8bc4997c0fc01bf688eff/67b8d29ae2c71151cda0c43f_Frame%201321316746-9.webp"
@@ -572,8 +633,12 @@ const Homepage = () => {
 
 
 
-       
-        <div className="w-[28%]">
+
+        <div onClick={()=>{
+          const title = "      Improving Sleep Hygiene for Better Rest"
+            setDesc(title)
+           redirect(`/${title}`)
+          }} className="w-[30%]">
           <div className="relative overflow-hidden rounded-3xl">
             <img
               src="https://cdn.prod.website-files.com/67b8bc4997c0fc01bf688eff/67b8d2c0e04b4949973e673a_Frame%201321316746.webp"
@@ -603,8 +668,12 @@ const Homepage = () => {
             </button>
           </div>
         </div>
-       
-        <div className="w-[50%]">
+
+        <div  onClick={()=>{
+          const title = "      User testing for improving product development: why and how to conduct it"
+            setDesc(title)
+           redirect(`/${title}`)
+          }}  className="w-[50%]">
           <div className="relative overflow-hidden rounded-3xl">
             <img
               src="https://cdn.prod.website-files.com/67b8bc4997c0fc01bf688eff/67b8d32709fd764793daa564_Frame%201321316744-p-800.webp"
@@ -640,15 +709,19 @@ const Homepage = () => {
 
 
 
-      <div className="mt-30 flex items-center justify-between w-full px-10">
+      <div  className="mt-30 flex items-center justify-between w-full px-10">
         <h1 className="text-[5em]  text-center font-[one] font-bold leading-[1] tracking-tight text-black md:text-6xl">Popular Articles</h1>
-        <button className="flex items-center gap-2 rounded-[9px] border border-gray-300 bg-white px-3 py-2 text-md font-medium hover:bg-black hover:text-white duration-300" >View All <ArrowRight size={15} /></button>
+        <button onClick={()=> redirect("/Articles")} className="flex items-center gap-2 rounded-[9px] border border-gray-300 bg-white px-3 py-2 text-md font-medium hover:bg-black hover:text-white duration-300" >View All <ArrowRight size={15} /></button>
       </div>
-      <div className="mt-10 px-10 flex gap-8">
+      <div className="mt-10 px-10 flex gap-5">
 
 
-       
-        <div className="w-[50%]">
+
+        <div onClick={()=>{
+          const title = "    Why you should outsource design: overcoming limitations to maximize business success"
+            setDesc(title)
+           redirect(`/${title}`)
+          }} className="w-[50%]">
           <div className="relative overflow-hidden rounded-3xl">
             <img
               src="https://cdn.prod.website-files.com/67b8bc4997c0fc01bf688eff/67b8d494f134467c14836888_Frame%201321316744-5-p-800.webp"
@@ -678,8 +751,12 @@ const Homepage = () => {
             </button>
           </div>
         </div>
-        
-        <div className="w-[32%]">
+
+        <div  onClick={()=>{
+          const title = "   Top 10 Rendering Software for Stunning Visuals"
+            setDesc(title)
+           redirect(`/${title}`)
+          }} className="w-[30%]">
           <div className="relative overflow-hidden rounded-3xl">
             <img
               src="https://cdn.prod.website-files.com/67b8bc4997c0fc01bf688eff/67b8c06cf5896f536c9c4446_Frame%201321316746-4.webp"
@@ -711,8 +788,12 @@ const Homepage = () => {
         </div>
 
 
-       
-        <div className="w-[28%]">
+
+        <div onClick={()=>{
+          const title = "     Budget Travel: Exploring the World Affordably"
+            setDesc(title)
+           redirect(`/${title}`)
+          }}  className="w-[30%]">
           <div className="relative overflow-hidden rounded-3xl">
             <img
               src="https://cdn.prod.website-files.com/67b8bc4997c0fc01bf688eff/67b8d53f91ba41089450f048_Frame%201321316746-5.webp"
@@ -745,10 +826,14 @@ const Homepage = () => {
 
       </div>
 
-      <div className="mt-10 px-10 flex gap-8">
+      <div className="mt-10 px-10 flex gap-5">
 
-       
-        <div className="w-[32%]">
+
+        <div onClick={()=>{
+          const title = "    Yoga for Beginners: For Strength and Flexibility"
+            setDesc(title)
+           redirect(`/${title}`)
+          }} className="w-[30%]">
           <div className="relative overflow-hidden rounded-3xl">
             <img
               src="https://cdn.prod.website-files.com/67b8bc4997c0fc01bf688eff/67b8d56837d20c3cf482d00c_Frame%201321316746-6.webp"
@@ -781,8 +866,12 @@ const Homepage = () => {
 
 
 
-       
-        <div className="w-[28%]">
+
+        <div onClick={()=>{
+          const title = "  Improving Sleep Hygiene for Better Rest"
+            setDesc(title)
+           redirect(`/${title}`)
+          }} className="w-[30%]">
           <div className="relative overflow-hidden rounded-3xl">
             <img
               src="https://cdn.prod.website-files.com/67b8bc4997c0fc01bf688eff/67b8d57da89eda8d2dcec4a5_Frame%201321316746-7.webp"
@@ -812,8 +901,12 @@ const Homepage = () => {
             </button>
           </div>
         </div>
-       
-        <div className="w-[50%]">
+
+        <div onClick={()=>{
+          const title = "   User testing for improving product development: why and how to conduct it"
+            setDesc(title)
+           redirect(`/${title}`)
+          }} className="w-[50%]">
           <div className="relative overflow-hidden rounded-3xl">
             <img
               src="https://cdn.prod.website-files.com/67b8bc4997c0fc01bf688eff/67b8d596ebcbf06cea204a5f_Frame%201321316744-3-p-800.webp"
@@ -855,7 +948,7 @@ const Homepage = () => {
           <h1 className="text-5xl font-medium font-[one] leading-[1] tracking-tight text-[#2f2f2f]">Get to know about us and why we write for you?</h1>
           <p className="text-[17px] font-medium text-neutral-600">In today's fast-paced world, it can be easy to get caught up in the hustle and bustle of daily life. Our lifestyle section is dedicated to helping you slow down and find balance amidst the chaos.
           </p>
-          <button className="bg-black text-white hover:bg-neutral-700 px-4 py-3 rounded-xl flex gap-2 font-medium transition duration-400">Read More <ArrowRight size={22} /></button>
+          <button onClick={()=> redirect("/About")}  className="bg-black text-white hover:bg-neutral-700 px-4 py-3 rounded-xl flex gap-2 font-medium transition duration-400">Read More <ArrowRight size={22} /></button>
         </div>
       </div>
 
@@ -878,23 +971,26 @@ const Homepage = () => {
             className="group relative  flex h-[160px] w-[153px] cursor-pointer items-center justify-center overflow-hidden rounded-xl  "
           >
 
-            
+
             <img
               src={item}
               alt=""
               className="absolute  h-full w-full object-cover "
             />
 
-          
+
             <div className="absolute inset-0 bg-black/30 opacity-0 transition duration-500 group-hover:opacity-100"></div>
 
-          
+
             <h2 className="relative z-10 opacity-0  text-white transition duration-500 group-hover:opacity-100">
               <FaInstagram size={37} />
             </h2>
           </div>
         ))}
       </div>
+
+
+      
 
 
     </section>
