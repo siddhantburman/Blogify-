@@ -50,3 +50,32 @@ const router = createBrowserRouter([
   },
 ]);
 export default router;
+import Blogdetails from "./pages/Blogdetails";
+import Home2 from "./pages/Home2";
+import Home3 from "./pages/Home3";
+import ProductDetails from "./pages/ProductDetails";
+
+ const router = createBrowserRouter([
+    {
+        path:"/", element:<MainOutlet/>,
+        children:[
+          {index:true, element:<Homepage/>},
+           { path:"Articles", element:<Articles/> },
+            { path:"Categories", element:<Categories/> },
+            {  path:"About",  element:<About/>},
+               { path:"Shop", element:<Shop/>},
+          {  path:"Contact",element:<Contact/> },
+          {path:":title" , element:<Blogdetails/>},
+           {path:"Home2" , element:<Home2/>},
+            {path:"Home3" , element:<Home3/>},
+             {path:"product/:product" , element:<ProductDetails/>}
+
+        ]
+    }
+   
+    
+     
+  
+    
+])
+export default router
